@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Facial recognition biometric mesh">
+  <defs>
+    <radialGradient id="fgBg" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#0e3152" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </radialGradient>
+    <filter id="fGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#fgBg)"/>
+  <!-- Phone frame -->
+  <rect x="215" y="24" width="210" height="312" rx="28" fill="#070f21" stroke="rgba(56,189,248,0.45)" stroke-width="2.2"/>
+  <rect x="284" y="38" width="72" height="10" rx="5" fill="#1e293b"/>
+  <!-- Corner scanner brackets -->
+  <g stroke="#22d3ee" stroke-width="3.2" fill="none" stroke-linecap="round" filter="url(#fGlow)">
+    <path d="M248 92 L248 68 L272 68"/>
+    <path d="M368 68 L392 68 L392 92"/>
+    <path d="M248 252 L248 276 L272 276"/>
+    <path d="M368 276 L392 276 L392 252"/>
+  </g>
+  <!-- Stylized geometric face mesh -->
+  <g fill="none" stroke="#22d3ee" stroke-width="1.4" opacity="0.82">
+    <path d="M320 92 L276 116 L266 170 L282 222 L320 250 L358 222 L374 170 L364 116 Z" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M276 116 L320 128 L364 116"/>
+    <path d="M266 170 L296 154 L320 172 L344 154 L374 170"/>
+    <path d="M320 128 L320 206"/>
+    <path d="M296 154 L300 186 L320 206 L340 186 L344 154"/>
+    <path d="M282 222 L320 206 L358 222"/>
+    <path d="M282 222 L320 232 L358 222" stroke="#a78bfa"/>
+    <path d="M266 170 L298 188 L282 222 M374 170 L342 188 L358 222" stroke="#a78bfa" opacity="0.7"/>
+  </g>
+  <!-- Biometric landmark dots -->
+  <g fill="#22d3ee" filter="url(#fGlow)">
+    <circle cx="320" cy="92" r="3.5"/><circle cx="276" cy="116" r="3"/><circle cx="364" cy="116" r="3"/>
+    <circle cx="296" cy="154" r="4.5" fill="#f1f5f9"/><circle cx="344" cy="154" r="4.5" fill="#f1f5f9"/>
+    <circle cx="320" cy="172" r="3.5"/><circle cx="320" cy="206" r="3.5"/>
+    <circle cx="282" cy="222" r="3"/><circle cx="358" cy="222" r="3"/><circle cx="320" cy="250" r="3.5"/>
+  </g>
+  <!-- Horizontal laser scan line -->
+  <line x1="242" y1="162" x2="398" y2="162" stroke="#22d3ee" stroke-width="2" opacity="0.65" stroke-dasharray="6 4"/>
+  <!-- Verification checkmark -->
+  <circle cx="320" cy="304" r="14" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2"/>
+  <path d="M313 304 L318 309 L327 299" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

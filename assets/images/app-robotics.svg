@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Modern autonomous robotic arm illustration">
+  <defs>
+    <radialGradient id="rbBg" cx="55%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </radialGradient>
+    <filter id="rGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#rbBg)"/>
+  <!-- Perspective grid floor -->
+  <g stroke="rgba(52,211,153,0.18)" stroke-width="1.2">
+    <path d="M0 300 H640 M0 326 H640 M0 350 H640"/>
+    <path d="M120 360 L260 280 M240 360 L300 280 M360 360 L340 280 M480 360 L380 280 M600 360 L430 280"/>
+  </g>
+  <!-- Target cube with scan aura -->
+  <g transform="translate(446,214)">
+    <polygon points="36,0 72,20 36,40 0,20" fill="rgba(34,211,238,0.3)" stroke="#22d3ee" stroke-width="2"/>
+    <polygon points="0,20 36,40 36,78 0,58" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="72,20 36,40 36,78 72,58" fill="rgba(139,92,246,0.28)" stroke="#a78bfa" stroke-width="2"/>
+  </g>
+  <!-- Robotic Arm -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base pedestal -->
+    <rect x="132" y="274" width="136" height="30" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+    <rect x="164" y="242" width="72" height="34" rx="8" fill="#334155" stroke="#22d3ee" stroke-width="2"/>
+    <!-- Lower arm segment -->
+    <line x1="200" y1="242" x2="278" y2="122" stroke="#cbd5e1" stroke-width="28"/>
+    <line x1="200" y1="242" x2="278" y2="122" stroke="#0f172a" stroke-width="14"/>
+    <!-- Upper arm segment -->
+    <line x1="278" y1="122" x2="438" y2="152" stroke="#e2e8f0" stroke-width="22"/>
+    <line x1="278" y1="122" x2="438" y2="152" stroke="#1e293b" stroke-width="10"/>
+    <!-- Gripper -->
+    <path d="M438 152 L482 186 M464 172 L454 202 M482 186 L502 204" stroke="#94a3b8" stroke-width="7" fill="none"/>
+    <!-- Glowing servo joints -->
+    <circle cx="200" cy="242" r="18" fill="#082f49" stroke="#22d3ee" stroke-width="3" filter="url(#rGlow)"/>
+    <circle cx="278" cy="122" r="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3" filter="url(#rGlow)"/>
+    <circle cx="438" cy="152" r="12" fill="#064e3b" stroke="#34d399" stroke-width="3" filter="url(#rGlow)"/>
+  </g>
+  <!-- Sensor beam -->
+  <polygon points="444,164 446,234 518,234" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1" stroke-dasharray="4 4"/>
+</svg>

@@ -1,0 +1,1879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Deep Learning — COPS (Club of Programmers)</title>
+  <meta name="description" content="Interactive beginner-friendly scroll-telling website introducing Deep Learning, presented by COPS (Club of Programmers)." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Ambient Layered Backdrop -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="neural-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Frosted Navigation Bar -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#slide-1" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Deep Learning</span>
+        <span class="brand-club">COPS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#slide-2" data-nav-target="intro">Intro</a>
+        <a href="#part-b" data-nav-target="foundations">Foundations</a>
+        <a href="#part-c" data-nav-target="learning">How It Learns</a>
+        <a href="#part-d" data-nav-target="architectures">Architectures</a>
+        <a href="#part-e" data-nav-target="start">Get Started</a>
+      </nav>
+
+      <a href="#slide-28" class="nav-cta">Q&amp;A ↓</a>
+    </div>
+    <div class="nav-progress" aria-hidden="true">
+      <div class="nav-progress-bar" id="nav-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Floating Right-Side Section Rail -->
+  <aside class="section-rail" aria-label="Reading progress">
+    <a href="#slide-1" class="rail-dot active" data-rail-target="intro" data-label="Intro"></a>
+    <a href="#part-b" class="rail-dot" data-rail-target="foundations" data-label="Foundations"></a>
+    <a href="#part-c" class="rail-dot" data-rail-target="learning" data-label="How It Learns"></a>
+    <a href="#part-d" class="rail-dot" data-rail-target="architectures" data-label="Architectures"></a>
+    <a href="#part-e" class="rail-dot" data-rail-target="start" data-label="Get Started"></a>
+  </aside>
+
+  <main class="site-main">
+
+    <!-- ================================================================
+         CHAPTER 1: HERO
+         ================================================================ -->
+    <section id="slide-1" class="chapter hero-section" data-nav-group="intro">
+      <div class="container">
+        <div class="hero-badge anim-enter">
+          <span class="q-dot" style="width:8px;height:8px;"></span>
+          Introductory Technical Session • First-Year Engineering
+        </div>
+
+        <h1 class="hero-title anim-enter-d1">
+          INTRODUCTION TO<br />
+          <span class="gradient-text">DEEP LEARNING</span>
+        </h1>
+
+        <p class="hero-subtitle anim-enter-d2">
+          From Artificial Intelligence to Neural Networks — an interactive visual guide you can scroll and play with.
+        </p>
+
+        <div class="hero-actions anim-enter-d2">
+          <a href="#slide-2" class="btn-primary">Start Exploring ↓</a>
+          <a href="#slide-25" class="btn-secondary">Jump to Roadmap</a>
+        </div>
+
+        <div class="presenter-box anim-enter-d3">
+          <div>
+            <span class="presenter-label">Presented By</span>
+            <span class="presenter-value">Your Name</span>
+          </div>
+          <div class="presenter-divider"></div>
+          <div>
+            <span class="presenter-label">Club</span>
+            <span class="presenter-value text-cyan">COPS (CLUB OF PROGRAMMERS)</span>
+          </div>
+        </div>
+
+        <div>
+          <a href="#slide-2" class="scroll-cue" aria-label="Scroll down to start">
+            <span class="scroll-mouse"></span>
+            <span>Scroll to explore</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 2: CAN MACHINES LEARN?
+         ================================================================ -->
+    <section id="slide-2" class="chapter alt-band" data-nav-group="intro">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow">Part A • Introduction</span>
+          <h2 class="slide-title">Can Machines <span class="gradient-text">Learn?</span></h2>
+          <p class="slide-lead">You already interact with intelligent systems every single day — often without even noticing.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card reveal-up reveal-d1">
+            <div class="card-media">
+              <img src="assets/images/hero-cards-recommend.svg" alt="Video recommendation system visualization" />
+            </div>
+            <span class="chip" style="margin-bottom:10px;">Recommendations</span>
+            <h3>How does YouTube know what you want next?</h3>
+            <p style="font-size:15px;margin-top:8px;">It studies watch history, pauses, and viewer similarity across billions of clicks.</p>
+          </article>
+
+          <article class="glass-card reveal-up reveal-d2">
+            <div class="card-media">
+              <img src="assets/images/hero-cards-faceid.svg" alt="Smartphone facial recognition mesh" />
+            </div>
+            <span class="chip violet" style="margin-bottom:10px;">Vision</span>
+            <h3>How does your phone recognize your face?</h3>
+            <p style="font-size:15px;margin-top:8px;">Even with glasses, dim lighting, or a new haircut — it still unlocks in milliseconds.</p>
+          </article>
+
+          <article class="glass-card reveal-up reveal-d3">
+            <div class="card-media">
+              <img src="assets/images/hero-cards-chatgpt.svg" alt="Conversational AI wave visualization" />
+            </div>
+            <span class="chip emerald" style="margin-bottom:10px;">Language</span>
+            <h3>How does ChatGPT understand your questions?</h3>
+            <p style="font-size:15px;margin-top:8px;">It processes context, intent, and grammar to write explanations and code fluently.</p>
+          </article>
+        </div>
+
+        <div class="question-pill centered reveal-up reveal-d2">
+          <span class="q-dot"></span>
+          <span><strong>Big Question:</strong> What if machines could learn patterns from experience instead of rigid rules?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 3: WHAT IS ARTIFICIAL INTELLIGENCE?
+         ================================================================ -->
+    <section id="slide-3" class="chapter" data-nav-group="intro">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow">Part A • Introduction</span>
+          <h2 class="slide-title">What Is <span class="gradient-text">Artificial Intelligence?</span></h2>
+        </div>
+
+        <div class="grid-2-wide-left" style="align-items:stretch;">
+          <div style="display:flex;flex-direction:column;gap:18px;justify-content:center;">
+            <div class="glass-card accent-cyan reveal-up">
+              <p style="font-size:21px;color:#f1f5f9;font-weight:500;line-height:1.48;">
+                <strong class="text-cyan">Artificial Intelligence (AI)</strong> is the field of creating machines that can perform tasks that typically require human intelligence.
+              </p>
+            </div>
+
+            <div class="grid-2" style="gap:16px;">
+              <div class="glass-card compact reveal-up reveal-d1">
+                <div class="card-title-row">
+                  <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V7l-8-5z"/></svg></span>
+                  <h3>Chess Programs</h3>
+                </div>
+                <p style="font-size:14.5px;">Searching millions of moves &amp; strategies (not all use deep learning).</p>
+              </div>
+
+              <div class="glass-card compact reveal-up reveal-d2">
+                <div class="card-title-row">
+                  <span class="icon-badge violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                  <h3>Voice Assistants</h3>
+                </div>
+                <p style="font-size:14.5px;">Turning spoken commands into actions like setting alarms or answering queries.</p>
+              </div>
+
+              <div class="glass-card compact reveal-up reveal-d2">
+                <div class="card-title-row">
+                  <span class="icon-badge emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-5h14l2 5M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 13h18v4H3z"/></svg></span>
+                  <h3>Self-Driving Cars</h3>
+                </div>
+                <p style="font-size:14.5px;">Perceiving lanes, signs, and pedestrians to plan safe paths.</p>
+              </div>
+
+              <div class="glass-card compact reveal-up reveal-d3">
+                <div class="card-title-row">
+                  <span class="icon-badge amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <h3>Chatbots</h3>
+                </div>
+                <p style="font-size:14.5px;">Answering questions and assisting users in natural human language.</p>
+              </div>
+            </div>
+
+            <p class="note-text-sm reveal-up">
+              <strong class="text-amber">Important:</strong> Not every AI system uses Deep Learning — classic rule-based engines, search algorithms, and logic planners are AI too!
+            </p>
+          </div>
+
+          <div class="img-frame anim-float reveal-up reveal-d2" style="min-height:380px;">
+            <img src="assets/images/brain-neural.jpg" alt="Fusion of human brain and artificial neural network" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 4: AI vs ML vs DL
+         ================================================================ -->
+    <section id="slide-4" class="chapter alt-band" data-nav-group="intro">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow">Part A • Introduction</span>
+          <h2 class="slide-title"><span class="gradient-text">AI</span> vs Machine Learning vs Deep Learning</h2>
+          <p class="slide-lead">Three nested ideas — each one sits inside the broader circle before it.</p>
+        </div>
+
+        <div class="grid-2-wide-right" style="align-items:center;">
+          <div class="svg-stage reveal-up">
+            <svg viewBox="0 0 560 420" role="img" aria-label="Nested circles: AI contains Machine Learning which contains Deep Learning">
+              <defs>
+                <radialGradient id="gradAI" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="rgba(56,189,248,0.20)" />
+                  <stop offset="100%" stop-color="rgba(56,189,248,0.04)" />
+                </radialGradient>
+                <radialGradient id="gradML" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="rgba(139,92,246,0.28)" />
+                  <stop offset="100%" stop-color="rgba(139,92,246,0.08)" />
+                </radialGradient>
+                <radialGradient id="gradDL" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="rgba(34,211,238,0.48)" />
+                  <stop offset="100%" stop-color="rgba(34,211,238,0.16)" />
+                </radialGradient>
+              </defs>
+
+              <g class="ring-ai">
+                <circle cx="280" cy="212" r="196" fill="url(#gradAI)" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="10 6" />
+                <text x="280" y="74" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">Artificial Intelligence</text>
+                <text x="280" y="96" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">The broader goal of intelligent machines</text>
+              </g>
+
+              <g class="ring-ml">
+                <circle cx="280" cy="252" r="134" fill="url(#gradML)" stroke="#a78bfa" stroke-width="2.5" />
+                <text x="280" y="162" text-anchor="middle" fill="#c4b5fd" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">Machine Learning</text>
+                <text x="280" y="182" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12.5">Learns patterns from data</text>
+              </g>
+
+              <g class="ring-dl">
+                <circle cx="280" cy="292" r="76" fill="url(#gradDL)" stroke="#22d3ee" stroke-width="3" class="node-pulse" />
+                <text x="280" y="286" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Deep</text>
+                <text x="280" y="307" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Learning</text>
+                <text x="280" y="328" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="10.5">Multi-layer NNs</text>
+              </g>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="glass-card compact reveal-up reveal-d1" style="border-left:4px solid #38bdf8;">
+              <h3 class="text-blue">1. Artificial Intelligence (AI)</h3>
+              <p style="font-size:16px;margin-top:6px;">The big umbrella: any technique that enables computers to mimic intelligent behavior (rules, search, planning, or learning).</p>
+            </div>
+
+            <div class="glass-card compact reveal-up reveal-d2" style="border-left:4px solid #a78bfa;">
+              <h3 class="text-violet">2. Machine Learning (ML)</h3>
+              <p style="font-size:16px;margin-top:6px;">A subset of AI where systems <strong>learn patterns from data</strong> instead of relying only on explicitly coded rules.</p>
+            </div>
+
+            <div class="glass-card compact reveal-up reveal-d3" style="border-left:4px solid #22d3ee;">
+              <h3 class="text-cyan">3. Deep Learning (DL)</h3>
+              <p style="font-size:16px;margin-top:6px;">A subset of ML using <strong>neural networks with multiple layers</strong> to automatically learn complex patterns.</p>
+            </div>
+
+            <div class="formula-box small reveal-up reveal-d4" style="text-align:left;">
+              <span class="mono" style="font-size:15px;">
+                <span class="text-blue">AI</span> &nbsp;⊃&nbsp;
+                <span class="text-violet">Machine Learning</span> &nbsp;⊃&nbsp;
+                <span class="text-cyan">Deep Learning</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 5: TRADITIONAL PROGRAMMING vs ML
+         ================================================================ -->
+    <section id="slide-5" class="chapter" data-nav-group="intro">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow">Part A • Introduction</span>
+          <h2 class="slide-title">Traditional Programming vs <span class="gradient-text">Machine Learning</span></h2>
+          <p class="slide-lead">A paradigm shift: instead of writing the rules yourself, you let the computer discover them from examples.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card reveal-up reveal-d1" style="display:flex;flex-direction:column;gap:20px;border-top:3px solid #fbbf24;">
+            <div>
+              <span class="chip amber">Traditional Programming</span>
+              <h3 style="margin-top:12px;font-size:24px;">Humans Write Every Rule</h3>
+            </div>
+
+            <div class="flow-strip" style="padding:20px 10px;background:rgba(4,9,22,0.58);border-radius:12px;">
+              <div class="flow-node amber">Rules</div>
+              <span class="flow-arrow" style="color:#fbbf24;">+</span>
+              <div class="flow-node">Data</div>
+              <span class="flow-arrow" style="color:#fbbf24;">→</span>
+              <div class="flow-node emerald">Output</div>
+            </div>
+
+            <div class="glass-card compact" style="background:rgba(251,191,36,0.06);">
+              <p class="mono" style="font-size:12.5px;color:#fbbf24;margin-bottom:6px;">SPAM EMAIL EXAMPLE</p>
+              <p style="font-size:15px;">
+                <code style="color:#e2e8f0;">if "FREE!!!" in email or "Win ₹1 Crore":</code><br />
+                <span style="color:#94a3b8;">→ Mark as Spam</span>
+              </p>
+              <p style="font-size:14px;color:#94a3b8;margin-top:8px;">
+                <strong>Problem:</strong> Spammers write <span class="mono">"FR3E"</span> or new tricks — rules break constantly!
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card accent-cyan reveal-up reveal-d2" style="display:flex;flex-direction:column;gap:18px;border-top:3px solid #22d3ee;">
+            <div>
+              <span class="chip">Machine Learning</span>
+              <h3 style="margin-top:12px;font-size:24px;">Model Learns From Examples</h3>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;padding:16px 10px;background:rgba(4,9,22,0.58);border-radius:12px;">
+              <div class="flow-strip">
+                <div class="flow-node">Data</div>
+                <span class="flow-arrow">+</span>
+                <div class="flow-node emerald">Correct Labels</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node violet">Learned Model</div>
+              </div>
+              <div style="text-align:center;font-family:JetBrains Mono,monospace;font-size:11px;color:#7f91ac;">THEN AT PREDICTION TIME ↓</div>
+              <div class="flow-strip">
+                <div class="flow-node">New Data</div>
+                <span class="flow-arrow">+</span>
+                <div class="flow-node violet">Learned Model</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node emerald">Prediction</div>
+              </div>
+            </div>
+
+            <div class="glass-card compact" style="background:rgba(34,211,238,0.06);">
+              <p class="mono" style="font-size:12.5px;color:#22d3ee;margin-bottom:6px;">SPAM EMAIL EXAMPLE</p>
+              <p style="font-size:15px;">Feed <strong>100,000 examples</strong> labeled <span class="text-rose">Spam</span> / <span class="text-emerald">Not Spam</span>.</p>
+              <p style="font-size:14px;color:#cbd5e1;margin-top:6px;">
+                The model learns subtle patterns automatically and adapts to new spam tricks!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART B BANNER -->
+    <div id="part-b" class="part-banner" data-nav-group="foundations">
+      <div class="part-line"></div>
+      <div class="part-banner-title">Part 02 • Understanding Deep Learning</div>
+      <div class="part-banner-sub">From why it exploded to how a single artificial neuron computes</div>
+    </div>
+
+    <!-- ================================================================
+         CHAPTER 6: WHY DEEP LEARNING?
+         ================================================================ -->
+    <section id="slide-6" class="chapter" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title">Why Did <span class="gradient-text">Deep Learning</span> Take Off?</h2>
+          <p class="slide-lead">Neural networks existed in the 1950s–1980s. Four breakthroughs unlocked their real power.</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="glass-card reveal-up reveal-d1">
+            <span class="icon-badge" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <h3>Huge Data</h3>
+            <p style="font-size:15px;margin-top:8px;">Billions of photos, videos, documents, and sensor streams available online to train models.</p>
+          </div>
+
+          <div class="glass-card reveal-up reveal-d2">
+            <span class="icon-badge violet" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+            <h3>Powerful GPUs</h3>
+            <p style="font-size:15px;margin-top:8px;">Modern GPUs run thousands of simple math operations in parallel — slashing training time.</p>
+          </div>
+
+          <div class="glass-card reveal-up reveal-d3">
+            <span class="icon-badge emerald" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11l7-4M8.5 13l7 4"/></svg></span>
+            <h3>Better Algorithms</h3>
+            <p style="font-size:15px;margin-top:8px;">Improved architectures (CNNs, Transformers) &amp; training tricks (ReLU, Dropout, Adam).</p>
+          </div>
+
+          <div class="glass-card reveal-up reveal-d4">
+            <span class="icon-badge amber" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.5L21 9.3l-4.5 4.2 1.1 6L12 16.5 6.4 19.5l1.1-6L3 9.3l6.4-.8L12 3z"/></svg></span>
+            <h3>Auto Features</h3>
+            <p style="font-size:15px;margin-top:8px;">Learns useful representations straight from raw data — less manual feature engineering!</p>
+          </div>
+        </div>
+
+        <div class="glass-card accent-violet reveal-up" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:21px;">From Raw Data → Automatic Representations</h3>
+            <p style="font-size:15.5px;margin-top:4px;">Instead of humans hand-coding what an “ear”, “vowel”, or “verb” looks like, deep networks learn it directly from examples.</p>
+          </div>
+          <div class="badge-row">
+            <span class="chip">Images (Pixels)</span>
+            <span class="chip violet">Text (Words)</span>
+            <span class="chip emerald">Audio (Waves)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 7: WHAT IS DEEP LEARNING?
+         ================================================================ -->
+    <section id="slide-7" class="chapter alt-band" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title">What Is <span class="gradient-text">Deep Learning?</span></h2>
+        </div>
+
+        <div class="glass-card accent-cyan reveal-up" style="margin-bottom:24px;">
+          <p style="font-size:21px;color:#f1f5f9;font-weight:500;">
+            <strong class="text-cyan">Deep Learning</strong> is a type of machine learning that uses neural networks with <strong>multiple layers</strong> to learn complex patterns from data.
+          </p>
+        </div>
+
+        <div class="svg-stage reveal-up" style="margin-bottom:22px;">
+          <svg viewBox="0 0 920 272" role="img" aria-label="Animated multi-layer deep neural network">
+            <defs>
+              <linearGradient id="edgeCyanViolet" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.7" />
+              </linearGradient>
+            </defs>
+
+            <g font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8" text-anchor="middle">
+              <text x="110" y="24">INPUT LAYER</text>
+              <text x="300" y="24">HIDDEN 1</text>
+              <text x="480" y="24">HIDDEN 2</text>
+              <text x="660" y="24">HIDDEN 3</text>
+              <text x="820" y="24">OUTPUT</text>
+            </g>
+
+            <g stroke="url(#edgeCyanViolet)" stroke-width="1.6" opacity="0.72" class="edge-flow-forward">
+              <line x1="110" y1="75" x2="300" y2="60"/><line x1="110" y1="75" x2="300" y2="115"/><line x1="110" y1="75" x2="300" y2="170"/><line x1="110" y1="75" x2="300" y2="225"/>
+              <line x1="110" y1="140" x2="300" y2="60"/><line x1="110" y1="140" x2="300" y2="115"/><line x1="110" y1="140" x2="300" y2="170"/><line x1="110" y1="140" x2="300" y2="225"/>
+              <line x1="110" y1="205" x2="300" y2="60"/><line x1="110" y1="205" x2="300" y2="115"/><line x1="110" y1="205" x2="300" y2="170"/><line x1="110" y1="205" x2="300" y2="225"/>
+              <line x1="300" y1="60" x2="480" y2="80"/><line x1="300" y1="60" x2="480" y2="140"/><line x1="300" y1="60" x2="480" y2="200"/>
+              <line x1="300" y1="115" x2="480" y2="80"/><line x1="300" y1="115" x2="480" y2="140"/><line x1="300" y1="115" x2="480" y2="200"/>
+              <line x1="300" y1="170" x2="480" y2="80"/><line x1="300" y1="170" x2="480" y2="140"/><line x1="300" y1="170" x2="480" y2="200"/>
+              <line x1="300" y1="225" x2="480" y2="80"/><line x1="300" y1="225" x2="480" y2="140"/><line x1="300" y1="225" x2="480" y2="200"/>
+              <line x1="480" y1="80" x2="660" y2="95"/><line x1="480" y1="80" x2="660" y2="180"/>
+              <line x1="480" y1="140" x2="660" y2="95"/><line x1="480" y1="140" x2="660" y2="180"/>
+              <line x1="480" y1="200" x2="660" y2="95"/><line x1="480" y1="200" x2="660" y2="180"/>
+              <line x1="660" y1="95" x2="820" y2="140"/>
+              <line x1="660" y1="180" x2="820" y2="140"/>
+            </g>
+
+            <g class="node-pulse">
+              <circle cx="110" cy="75" r="15" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <circle cx="110" cy="140" r="15" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <circle cx="110" cy="205" r="15" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+            </g>
+            <g class="node-pulse-violet">
+              <circle cx="300" cy="60" r="13" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="300" cy="115" r="13" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="300" cy="170" r="13" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="300" cy="225" r="13" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="480" cy="80" r="13" fill="#2e1065" stroke="#8b5cf6" stroke-width="2.5"/>
+              <circle cx="480" cy="140" r="13" fill="#2e1065" stroke="#8b5cf6" stroke-width="2.5"/>
+              <circle cx="480" cy="200" r="13" fill="#2e1065" stroke="#8b5cf6" stroke-width="2.5"/>
+              <circle cx="660" cy="95" r="13" fill="#2e1065" stroke="#a78bfa" stroke-width="2.5"/>
+              <circle cx="660" cy="180" r="13" fill="#2e1065" stroke="#a78bfa" stroke-width="2.5"/>
+            </g>
+            <g class="node-pulse">
+              <circle cx="820" cy="140" r="20" fill="#064e3b" stroke="#34d399" stroke-width="3"/>
+              <text x="820" y="145" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">ŷ</text>
+            </g>
+
+            <path d="M275 246 L275 253 L685 253 L685 246" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="480" y="268" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">“DEEP” = Multiple Hidden Layers Transforming Representations</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card compact reveal-up reveal-d1">
+            <strong class="text-cyan">Why “Deep”?</strong>
+            <p style="font-size:14.5px;margin-top:4px;">It simply means stacking multiple layers of computation — not philosophy!</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2">
+            <strong class="text-violet">Step-by-Step Abstraction</strong>
+            <p style="font-size:14.5px;margin-top:4px;">Each layer transforms information into a richer, more useful representation.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3">
+            <strong class="text-emerald">Raw → Prediction</strong>
+            <p style="font-size:14.5px;margin-top:4px;">Modern deep models can have dozens, hundreds, or even more layers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 8: ARTIFICIAL NEURON
+         ================================================================ -->
+    <section id="slide-8" class="chapter" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title">What Is an <span class="gradient-text">Artificial Neuron?</span></h2>
+          <p class="slide-lead">Loosely inspired by biology — mathematically, it’s a weighted sum passed through an activation function.</p>
+        </div>
+
+        <div class="grid-2-wide-left" style="align-items:stretch;">
+          <div class="svg-stage reveal-up">
+            <svg viewBox="0 0 640 245" role="img" aria-label="Artificial neuron diagram with inputs, weights, bias, weighted sum, and activation">
+              <g class="edge-flow-forward" stroke-width="2.5">
+                <line x1="92" y1="45" x2="290" y2="122" stroke="#22d3ee"/>
+                <line x1="92" y1="122" x2="290" y2="122" stroke="#38bdf8"/>
+                <line x1="92" y1="200" x2="290" y2="122" stroke="#a78bfa"/>
+                <line x1="330" y1="122" x2="430" y2="122" stroke="#34d399"/>
+                <line x1="500" y1="122" x2="575" y2="122" stroke="#22d3ee"/>
+              </g>
+
+              <line x1="310" y1="38" x2="310" y2="80" stroke="#fbbf24" stroke-width="2.2" class="edge-flow-forward"/>
+              <rect x="275" y="10" width="70" height="28" rx="8" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.6"/>
+              <text x="310" y="29" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">b = 0.2</text>
+
+              <circle cx="64" cy="45" r="26" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <text x="64" y="42" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">x₁ = 2</text>
+              <text x="64" y="56" text-anchor="middle" fill="#94a3b8" font-size="9">Input 1</text>
+
+              <circle cx="64" cy="122" r="26" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="64" y="119" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">x₂ = 1</text>
+              <text x="64" y="133" text-anchor="middle" fill="#94a3b8" font-size="9">Input 2</text>
+
+              <circle cx="64" cy="200" r="26" fill="#082f49" stroke="#a78bfa" stroke-width="2.5"/>
+              <text x="64" y="197" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">x₃=0.5</text>
+              <text x="64" y="211" text-anchor="middle" fill="#94a3b8" font-size="9">Input 3</text>
+
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" text-anchor="middle">
+                <rect x="148" y="54" width="66" height="22" rx="6" fill="#071326" stroke="#22d3ee"/>
+                <text x="181" y="69" fill="#22d3ee">w₁ = 0.6</text>
+                <rect x="148" y="111" width="70" height="22" rx="6" fill="#071326" stroke="#38bdf8"/>
+                <text x="183" y="126" fill="#38bdf8">w₂ = -0.3</text>
+                <rect x="148" y="168" width="66" height="22" rx="6" fill="#071326" stroke="#a78bfa"/>
+                <text x="181" y="183" fill="#a78bfa">w₃ = 0.8</text>
+              </g>
+
+              <circle cx="310" cy="122" r="42" fill="#0f172a" stroke="#38bdf8" stroke-width="3" class="node-pulse"/>
+              <text x="310" y="117" text-anchor="middle" fill="#f1f5f9" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">Σ + b</text>
+              <text x="310" y="138" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" id="neuron-z-val">1.50</text>
+
+              <rect x="424" y="88" width="84" height="68" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2.5"/>
+              <text x="466" y="117" text-anchor="middle" fill="#34d399" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">f(z)</text>
+              <text x="466" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Activation</text>
+
+              <circle cx="598" cy="122" r="30" fill="#064e3b" stroke="#22d3ee" stroke-width="3" class="node-pulse"/>
+              <text x="598" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">OUTPUT a</text>
+              <text x="598" y="134" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" id="neuron-a-val">1.50</text>
+            </svg>
+
+            <div class="control-bar" style="justify-content:center;">
+              <span style="font-size:13px;color:#94a3b8;">Try activation:</span>
+              <button type="button" class="control-btn active" data-neuron-fn="relu">ReLU</button>
+              <button type="button" class="control-btn violet" data-neuron-fn="sigmoid">Sigmoid</button>
+              <button type="button" class="control-btn" data-neuron-fn="tanh">Tanh</button>
+              <span class="mono" style="font-size:13px;color:#34d399;" id="neuron-fn-label">ReLU(z) = max(0, z)</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="formula-box reveal-up reveal-d1">
+              $$z = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$$
+              <div style="margin-top:6px;">$$a = f(z)$$</div>
+            </div>
+
+            <div class="glass-card compact reveal-up reveal-d2">
+              <p class="mono" style="font-size:12px;color:#22d3ee;margin-bottom:6px;">NUMERICAL WALKTHROUGH</p>
+              <p style="font-size:14.5px;line-height:1.6;">
+                $z = (0.6)(2) + (-0.3)(1) + (0.8)(0.5) + 0.2$<br />
+                $z = 1.2 - 0.3 + 0.4 + 0.2 = \mathbf{1.50}$
+              </p>
+            </div>
+
+            <ul class="clean-list compact reveal-up reveal-d3">
+              <li><span class="bullet-dot"></span><span><strong>Inputs ($x$):</strong> Raw features (pixel brightness, house size, etc.).</span></li>
+              <li><span class="bullet-dot violet"></span><span><strong>Weights ($w$):</strong> How important each input is.</span></li>
+              <li><span class="bullet-dot amber"></span><span><strong>Bias ($b$):</strong> Baseline shift for the neuron’s threshold.</span></li>
+              <li><span class="bullet-dot emerald"></span><span><strong>Activation ($f$):</strong> Shapes the final output $a$.</span></li>
+            </ul>
+
+            <p class="note-text-sm">Note: Real biological neurons are vastly more complex — artificial neurons are only a loose mathematical inspiration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 9: WEIGHTS AND BIASES
+         ================================================================ -->
+    <section id="slide-9" class="chapter alt-band" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow violet">Part B • Foundations • Interactive Lab</span>
+          <h2 class="slide-title"><span class="gradient-text">Weights</span> and Biases</h2>
+          <p class="slide-lead">Drag the sliders below — think of weights as importance dials and bias as the starting price.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card reveal-up reveal-d1" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+            <div>
+              <span class="chip">Interactive House Price Example</span>
+              <p style="font-size:14.5px;margin-top:8px;">
+                House: <strong>1,500 sq ft</strong> (1.5k) • <strong>3 rooms</strong> • <strong>Location 8/10</strong>
+              </p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="slider-row">
+                <label for="w-area">Area Weight</label>
+                <input type="range" id="w-area" class="dl-slider" min="0" max="30" step="0.5" value="16" />
+                <span class="val" id="w-area-val">16.0</span>
+              </div>
+              <div class="slider-row">
+                <label for="w-rooms">Rooms Weight</label>
+                <input type="range" id="w-rooms" class="dl-slider violet" min="0" max="12" step="0.5" value="4" />
+                <span class="val text-violet" id="w-rooms-val">4.0</span>
+              </div>
+              <div class="slider-row">
+                <label for="w-loc">Location Wt.</label>
+                <input type="range" id="w-loc" class="dl-slider" min="0" max="8" step="0.5" value="2.5" />
+                <span class="val" id="w-loc-val">2.5</span>
+              </div>
+              <div class="slider-row">
+                <label for="w-bias">Bias (Base)</label>
+                <input type="range" id="w-bias" class="dl-slider amber" min="-15" max="25" step="1" value="4" />
+                <span class="val text-amber" id="w-bias-val">+4</span>
+              </div>
+            </div>
+
+            <div class="control-bar" style="justify-content:space-between;">
+              <span style="font-size:13px;color:#94a3b8;">Changing weights changes the prediction live!</span>
+              <button type="button" class="control-btn" id="house-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="glass-card accent-cyan reveal-up reveal-d2" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+              <span class="stat-label" style="margin:0;">Predicted House Price</span>
+              <span class="stat-value gradient-text" id="house-pred-price">₹60.0 L</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+                  <span>Area contribution (1.5 × w₁)</span><span class="mono text-cyan" id="val-area">+24.0L</span>
+                </div>
+                <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;">
+                  <div id="bar-area" style="height:100%;width:80%;background:linear-gradient(90deg,#22d3ee,#38bdf8);border-radius:999px;transition:width .2s;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+                  <span>Rooms contribution (3 × w₂)</span><span class="mono text-violet" id="val-rooms">+12.0L</span>
+                </div>
+                <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;">
+                  <div id="bar-rooms" style="height:100%;width:45%;background:linear-gradient(90deg,#8b5cf6,#a78bfa);border-radius:999px;transition:width .2s;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+                  <span>Location contribution (8 × w₃)</span><span class="mono text-emerald" id="val-loc">+20.0L</span>
+                </div>
+                <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;">
+                  <div id="bar-loc" style="height:100%;width:68%;background:linear-gradient(90deg,#34d399,#22d3ee);border-radius:999px;transition:width .2s;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+                  <span>Bias shift (b)</span><span class="mono text-amber" id="val-bias">+4.0L</span>
+                </div>
+                <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;">
+                  <div id="bar-bias" style="height:100%;width:20%;background:linear-gradient(90deg,#fbbf24,#fb7185);border-radius:999px;transition:width .2s;"></div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot"></span><span><strong>Weights</strong> decide how much each input matters.</span></li>
+              <li><span class="bullet-dot amber"></span><span><strong>Bias</strong> shifts the neuron’s activation threshold up or down.</span></li>
+              <li><span class="bullet-dot emerald"></span><span><strong>Learning</strong> literally means finding the best weights and biases!</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 10: ACTIVATION FUNCTIONS
+         ================================================================ -->
+    <section id="slide-10" class="chapter" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title"><span class="gradient-text">Activation</span> Functions</h2>
+          <p class="slide-lead">They add <strong>non-linearity</strong> — without them, even 100 stacked layers collapse into a single straight line.</p>
+        </div>
+
+        <div class="grid-2-wide-left" style="align-items:stretch;">
+          <div style="display:flex;flex-direction:column;gap:14px;" class="reveal-up">
+            <div class="control-bar">
+              <button type="button" class="control-btn active" data-act-mode="all">Compare All</button>
+              <button type="button" class="control-btn" data-act-mode="relu">ReLU</button>
+              <button type="button" class="control-btn violet" data-act-mode="sigmoid">Sigmoid</button>
+              <button type="button" class="control-btn" data-act-mode="tanh">Tanh</button>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="activation-chart"></canvas>
+            </div>
+            <p id="activation-note" style="font-size:14.5px;color:#cbd5e1;">
+              Comparing all three: notice how none of them is a single straight line — that curve is non-linearity.
+            </p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
+            <div class="glass-card compact reveal-up reveal-d1" style="border-left:4px solid #22d3ee;">
+              <h3 class="text-cyan">ReLU</h3>
+              <p class="mono" style="font-size:13px;color:#94a3b8;margin:4px 0;">f(z) = max(0, z)</p>
+              <p style="font-size:15px;">Outputs <strong>0</strong> for negative inputs, and the input itself for positive inputs. Fast &amp; popular!</p>
+            </div>
+            <div class="glass-card compact reveal-up reveal-d2" style="border-left:4px solid #a78bfa;">
+              <h3 class="text-violet">Sigmoid</h3>
+              <p class="mono" style="font-size:13px;color:#94a3b8;margin:4px 0;">Range: (0, 1)</p>
+              <p style="font-size:15px;">Smoothly squashes values between <strong>0 and 1</strong> — ideal for probabilities (e.g., 92% cat).</p>
+            </div>
+            <div class="glass-card compact reveal-up reveal-d3" style="border-left:4px solid #34d399;">
+              <h3 class="text-emerald">Tanh</h3>
+              <p class="mono" style="font-size:13px;color:#94a3b8;margin:4px 0;">Range: (-1, 1)</p>
+              <p style="font-size:15px;">Maps values between <strong>-1 and 1</strong>, centered around zero.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 11: STRUCTURE OF A NEURAL NETWORK
+         ================================================================ -->
+    <section id="slide-11" class="chapter alt-band" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title">Structure of a <span class="gradient-text">Neural Network</span></h2>
+          <p class="slide-lead">Information flows left-to-right from raw inputs, through hidden layers, to a final prediction.</p>
+        </div>
+
+        <div class="svg-stage reveal-up" style="margin-bottom:22px;">
+          <svg id="nn-structure-svg" viewBox="0 0 920 238" role="img" aria-label="Cat vs Dog neural network classifier">
+            <g class="edge-flow-forward" stroke="rgba(56,189,248,0.45)" stroke-width="1.5">
+              <line x1="120" y1="50" x2="340" y2="40"/><line x1="120" y1="50" x2="340" y2="95"/><line x1="120" y1="50" x2="340" y2="150"/><line x1="120" y1="50" x2="340" y2="200"/>
+              <line x1="120" y1="115" x2="340" y2="40"/><line x1="120" y1="115" x2="340" y2="95"/><line x1="120" y1="115" x2="340" y2="150"/><line x1="120" y1="115" x2="340" y2="200"/>
+              <line x1="120" y1="180" x2="340" y2="40"/><line x1="120" y1="180" x2="340" y2="95"/><line x1="120" y1="180" x2="340" y2="150"/><line x1="120" y1="180" x2="340" y2="200"/>
+              <line x1="340" y1="40" x2="560" y2="65"/><line x1="340" y1="40" x2="560" y2="120"/><line x1="340" y1="40" x2="560" y2="175"/>
+              <line x1="340" y1="95" x2="560" y2="65"/><line x1="340" y1="95" x2="560" y2="120"/><line x1="340" y1="95" x2="560" y2="175"/>
+              <line x1="340" y1="150" x2="560" y2="65"/><line x1="340" y1="150" x2="560" y2="120"/><line x1="340" y1="150" x2="560" y2="175"/>
+              <line x1="340" y1="200" x2="560" y2="65"/><line x1="340" y1="200" x2="560" y2="120"/><line x1="340" y1="200" x2="560" y2="175"/>
+              <line x1="560" y1="65" x2="770" y2="85"/><line x1="560" y1="65" x2="770" y2="155"/>
+              <line x1="560" y1="120" x2="770" y2="85"/><line x1="560" y1="120" x2="770" y2="155"/>
+              <line x1="560" y1="175" x2="770" y2="85"/><line x1="560" y1="175" x2="770" y2="155"/>
+            </g>
+
+            <g data-nn-layer="input">
+              <circle cx="120" cy="50" r="16" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <circle cx="120" cy="115" r="16" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <circle cx="120" cy="180" r="16" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+              <text x="120" y="220" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Input (Pixels)</text>
+            </g>
+
+            <g data-nn-layer="hidden1">
+              <circle cx="340" cy="40" r="14" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="340" cy="95" r="14" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="340" cy="150" r="14" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="340" cy="200" r="14" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="340" y="228" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Hidden Layer 1</text>
+            </g>
+
+            <g data-nn-layer="hidden2">
+              <circle cx="560" cy="65" r="14" fill="#2e1065" stroke="#a78bfa" stroke-width="2.5"/>
+              <circle cx="560" cy="120" r="14" fill="#2e1065" stroke="#a78bfa" stroke-width="2.5"/>
+              <circle cx="560" cy="175" r="14" fill="#2e1065" stroke="#a78bfa" stroke-width="2.5"/>
+              <text x="560" y="220" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Hidden Layer 2</text>
+            </g>
+
+            <g data-nn-layer="output">
+              <rect x="742" y="64" width="138" height="42" rx="21" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.5"/>
+              <text x="811" y="90" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Cat: 92%</text>
+              <rect x="742" y="134" width="138" height="42" rx="21" fill="rgba(148,163,184,0.1)" stroke="#64748b" stroke-width="2"/>
+              <text x="811" y="160" text-anchor="middle" fill="#cbd5e1" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Dog: 8%</text>
+              <text x="811" y="220" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Output Layer</text>
+            </g>
+          </svg>
+
+          <div class="control-bar" style="justify-content:center;">
+            <button type="button" class="control-btn" id="nn-pulse-btn">▶ Send Image Signal →</button>
+            <span class="mono" style="font-size:13px;color:#cbd5e1;" id="nn-pulse-status">Click to watch information move layer-by-layer.</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card compact reveal-up reveal-d1">
+            <h3 class="text-cyan">Input Layer</h3>
+            <p style="font-size:14.5px;margin-top:4px;">Receives raw data numbers — pixels, words, or sensor readings.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2">
+            <h3 class="text-violet">Hidden Layers</h3>
+            <p style="font-size:14.5px;margin-top:4px;">Extract increasingly abstract features through weighted combinations.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3">
+            <h3 class="text-emerald">Output Layer</h3>
+            <p style="font-size:14.5px;margin-top:4px;">Produces the final score — e.g., probability of <strong>Cat</strong> vs <strong>Dog</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 12: RECOGNIZING A CAT
+         ================================================================ -->
+    <section id="slide-12" class="chapter" data-nav-group="foundations">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow violet">Part B • Foundations</span>
+          <h2 class="slide-title">How Does It Recognize a <span class="gradient-text">Cat?</span></h2>
+          <p class="slide-lead">Can a computer recognize a cat without being told what every single cat looks like?</p>
+        </div>
+
+        <div class="flow-strip nowrap reveal-up" style="gap:16px;align-items:stretch;">
+          <div class="glass-card compact" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+            <span class="chip">Raw Image</span>
+            <div class="img-frame" style="width:168px;height:146px;border-radius:12px;">
+              <img src="assets/images/cat-sample.svg" alt="Stylized portrait of a ginger tabby cat" />
+            </div>
+            <p style="font-size:13.5px;">Grid of pixel numbers</p>
+          </div>
+
+          <span class="flow-arrow" style="align-self:center;font-size:26px;">→</span>
+
+          <div class="glass-card compact" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+            <span class="chip">Early Layers</span>
+            <svg viewBox="0 0 140 120" style="width:140px;height:120px;background:#040814;border-radius:10px;border:1px solid rgba(34,211,238,0.28);">
+              <line x1="20" y1="25" x2="60" y2="55" stroke="#22d3ee" stroke-width="3"/>
+              <line x1="78" y1="92" x2="122" y2="52" stroke="#38bdf8" stroke-width="3"/>
+              <line x1="26" y1="92" x2="62" y2="92" stroke="#a78bfa" stroke-width="3"/>
+              <line x1="88" y1="22" x2="88" y2="62" stroke="#22d3ee" stroke-width="3"/>
+              <path d="M18 66 Q45 50 68 70" fill="none" stroke="#34d399" stroke-width="2.5"/>
+            </svg>
+            <p style="font-size:13.5px;"><strong>Edges &amp; Textures</strong><br />lines, corners, contrast</p>
+          </div>
+
+          <span class="flow-arrow" style="align-self:center;font-size:26px;">→</span>
+
+          <div class="glass-card compact" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+            <span class="chip violet">Middle Layers</span>
+            <svg viewBox="0 0 140 120" style="width:140px;height:120px;background:#040814;border-radius:10px;border:1px solid rgba(167,139,250,0.34);">
+              <polygon points="24,62 42,20 62,62" fill="none" stroke="#a78bfa" stroke-width="3"/>
+              <ellipse cx="96" cy="48" rx="22" ry="12" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+              <circle cx="96" cy="48" r="5" fill="#22d3ee"/>
+              <path d="M35 88 L105 84 M35 98 L108 98 M35 108 L102 110" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+            <p style="font-size:13.5px;"><strong>Shapes &amp; Parts</strong><br />ears, eyes, whiskers</p>
+          </div>
+
+          <span class="flow-arrow" style="align-self:center;font-size:26px;">→</span>
+
+          <div class="glass-card accent-emerald compact" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:10px;">
+            <span class="chip emerald">Later Layers</span>
+            <div class="stat-value text-emerald">96%</div>
+            <h3 style="font-size:24px;">“Cat!”</h3>
+            <p style="font-size:13.5px;">Combines learned cues to recognize the object</p>
+          </div>
+        </div>
+
+        <div class="glass-card compact reveal-up" style="margin-top:22px;">
+          <p class="note-text-sm" style="color:#b6c3d6;">
+            <strong class="text-amber">Scientific honesty note:</strong> This hierarchy is a helpful <em>simplified intuition</em> — real neural networks learn distributed internal patterns that don’t always map neatly to human labels like “whisker detector”.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART C BANNER -->
+    <div id="part-c" class="part-banner" data-nav-group="learning">
+      <div class="part-line"></div>
+      <div class="part-banner-title">Part 03 • How Does Deep Learning Learn?</div>
+      <div class="part-banner-sub">Predictions, loss, gradient descent, backpropagation &amp; generalization</div>
+    </div>
+
+    <!-- ================================================================
+         CHAPTER 13: LEARNING CYCLE
+         ================================================================ -->
+    <section id="slide-13" class="chapter" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns</span>
+          <h2 class="slide-title">The Complete <span class="gradient-text">Learning Cycle</span></h2>
+          <p class="slide-lead">How does a model improve after making mistakes? By repeating these 7 steps thousands of times.</p>
+        </div>
+
+        <div class="grid-2-wide-right" style="align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:18px;" class="reveal-up">
+            <div class="glass-card accent-cyan glow-breath" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;">
+              <span class="mono" style="font-size:12px;color:#22d3ee;letter-spacing:.1em;">ACTIVE STEP</span>
+              <h3 id="cycle-detail-title" style="font-size:26px;margin-top:6px;">1. Input Data</h3>
+              <p id="cycle-detail-desc" style="font-size:16px;margin-top:8px;">A batch of labeled examples enters the network.</p>
+            </div>
+
+            <div class="control-bar">
+              <button type="button" class="control-btn" id="cycle-play-btn">Pause Cycle</button>
+              <span style="font-size:13.5px;color:#94a3b8;">Click any step badge →</span>
+            </div>
+
+            <img src="assets/diagrams/dl-architecture-flow.svg" alt="Linear overview of training loop" style="width:100%;border-radius:14px;border:1px solid rgba(56,189,248,0.22);" />
+          </div>
+
+          <div class="cycle-ring-wrap reveal-up reveal-d2">
+            <svg viewBox="0 0 540 410" style="position:absolute;inset:0;width:100%;height:100%;">
+              <circle cx="270" cy="205" r="142" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="3" stroke-dasharray="10 8" class="orbit-ring" />
+              <circle cx="270" cy="205" r="68" fill="rgba(12,22,44,0.88)" stroke="#22d3ee" stroke-width="2" />
+              <text x="270" y="200" text-anchor="middle" fill="#f1f5f9" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">Training</text>
+              <text x="270" y="220" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12">Loop × N</text>
+            </svg>
+
+            <div class="cycle-node active-step" data-cycle-step="1" style="left:50%;top:12.2%;">1. Input Data</div>
+            <div class="cycle-node" data-cycle-step="2" style="left:77.4%;top:27.8%;">2. Prediction</div>
+            <div class="cycle-node" data-cycle-step="3" style="left:80.7%;top:60.5%;">3. Compare Answer</div>
+            <div class="cycle-node" data-cycle-step="4" style="left:68.1%;top:87.3%;">4. Compute Loss</div>
+            <div class="cycle-node" data-cycle-step="5" style="left:31.1%;top:87.3%;">5. Backpropagation</div>
+            <div class="cycle-node" data-cycle-step="6" style="left:17.4%;top:60.5%;">6. Optimizer Updates</div>
+            <div class="cycle-node" data-cycle-step="7" style="left:22.6%;top:27.8%;">7. Repeat!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 14: FORWARD PROPAGATION
+         ================================================================ -->
+    <section id="slide-14" class="chapter alt-band" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns</span>
+          <h2 class="slide-title"><span class="gradient-text">Forward</span> Propagation</h2>
+          <p class="slide-lead">Data travels forward from input → hidden layer → output to compute a prediction.</p>
+        </div>
+
+        <div class="flow-strip nowrap reveal-up" style="gap:14px;align-items:stretch;margin-bottom:20px;">
+          <div class="glass-card" id="fwd-s1" style="flex:1;transition:all .3s ease;border-top:3px solid #22d3ee;">
+            <span class="chip">Input Layer</span>
+            <div style="margin-top:14px;font-family:JetBrains Mono,monospace;font-size:17px;line-height:1.9;">
+              x₁ = <span class="text-cyan">2.0</span><br />
+              x₂ = <span class="text-cyan">1.0</span>
+            </div>
+            <p style="font-size:13.5px;margin-top:10px;">Raw numbers enter the network.</p>
+          </div>
+
+          <span class="flow-arrow" style="align-self:center;font-size:24px;">→</span>
+
+          <div class="glass-card" id="fwd-s2" style="flex:1.25;transition:all .3s ease;border-top:3px solid #38bdf8;">
+            <span class="chip">Hidden Neuron h₁</span>
+            <div style="margin-top:12px;font-family:JetBrains Mono,monospace;font-size:14.5px;line-height:1.7;">
+              z = 2.0(0.5) + 1.0(0.4) + 0.1<br />
+              z = <strong>1.50</strong><br />
+              h₁ = ReLU(1.50) = <span class="text-cyan" style="font-size:18px;font-weight:700;">1.50</span>
+            </div>
+          </div>
+
+          <div class="glass-card" id="fwd-s3" style="flex:1.25;transition:all .3s ease;border-top:3px solid #a78bfa;">
+            <span class="chip violet">Hidden Neuron h₂</span>
+            <div style="margin-top:12px;font-family:JetBrains Mono,monospace;font-size:14.5px;line-height:1.7;">
+              z = 2.0(-0.2) + 1.0(0.9) + 0.0<br />
+              z = <strong>0.50</strong><br />
+              h₂ = ReLU(0.50) = <span class="text-violet" style="font-size:18px;font-weight:700;">0.50</span>
+            </div>
+          </div>
+
+          <span class="flow-arrow" style="align-self:center;font-size:24px;">→</span>
+
+          <div class="glass-card accent-emerald" id="fwd-s4" style="flex:1.15;transition:all .3s ease;border-top:3px solid #34d399;">
+            <span class="chip emerald">Output ŷ</span>
+            <div style="margin-top:12px;font-family:JetBrains Mono,monospace;font-size:14.5px;line-height:1.7;">
+              1.50(0.8) + 0.50(0.6) + 0.1<br />
+              <span class="text-emerald" style="font-size:26px;font-weight:700;">ŷ = 1.60</span>
+            </div>
+            <p style="font-size:13px;margin-top:6px;">Final prediction!</p>
+          </div>
+        </div>
+
+        <div class="glass-card compact reveal-up" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div class="control-bar">
+            <button type="button" class="control-btn" id="fwd-step-btn">Next Step →</button>
+            <button type="button" class="control-btn violet" id="fwd-reset-btn">Reset</button>
+          </div>
+          <span class="mono" style="font-size:14px;color:#e2e8f0;" id="fwd-step-info">Click "Next Step →" to watch numbers flow forward.</span>
+        </div>
+
+        <div class="question-pill centered reveal-up">
+          <span class="q-dot"></span>
+          <span><strong>Next Question:</strong> How does the neural network know if <strong>1.60</strong> is right or completely wrong?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 15: LOSS FUNCTION
+         ================================================================ -->
+    <section id="slide-15" class="chapter" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns • Interactive Lab</span>
+          <h2 class="slide-title">What Is a <span class="gradient-warm">Loss Function?</span></h2>
+          <p class="slide-lead">A loss function measures <strong>how wrong</strong> a prediction is compared to the correct answer.</p>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:16px;" class="reveal-up">
+            <div class="glass-card compact">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;">
+                <div>
+                  <span class="stat-label">Actual</span>
+                  <div class="stat-value text-emerald">₹50 L</div>
+                </div>
+                <div>
+                  <span class="stat-label">Predicted</span>
+                  <div class="stat-value text-cyan" id="loss-pred-val">₹40 L</div>
+                </div>
+                <div>
+                  <span class="stat-label">Error</span>
+                  <div class="stat-value text-rose" id="loss-err-val">₹10 L</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card compact" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="slider-row" style="grid-template-columns:138px 1fr 78px;">
+                <label for="loss-pred-slider">Move Prediction:</label>
+                <input type="range" id="loss-pred-slider" class="dl-slider" min="15" max="80" step="1" value="40" />
+                <span class="val text-amber" id="loss-mse-val">100</span>
+              </div>
+              <p style="font-size:13px;color:#94a3b8;text-align:right;">Squared Error $(y - \hat{y})^2$</p>
+            </div>
+
+            <div class="formula-box small">
+              $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2$$
+            </div>
+
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot rose"></span><span><strong>High Loss</strong> = terrible prediction (needs big correction).</span></li>
+              <li><span class="bullet-dot emerald"></span><span><strong>Low Loss</strong> = accurate prediction (goal of training!).</span></li>
+              <li><span class="bullet-dot"></span><span>The exact loss formula depends on the task (e.g., MSE for prices, Cross-Entropy for classes).</span></li>
+            </ul>
+          </div>
+
+          <div class="chart-wrap tall reveal-up reveal-d2">
+            <canvas id="loss-compare-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 16: GRADIENT DESCENT
+         ================================================================ -->
+    <section id="slide-16" class="chapter alt-band" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns • Interactive Lab</span>
+          <h2 class="slide-title"><span class="gradient-text">Gradient Descent</span> — Walking Down the Hill</h2>
+          <p class="slide-lead">Like walking downhill blindfolded to reach the lowest valley by feeling the slope under your feet.</p>
+        </div>
+
+        <div class="grid-2-wide-left" style="align-items:stretch;">
+          <div style="display:flex;flex-direction:column;gap:12px;" class="reveal-up">
+            <div class="glass-card compact" style="padding:14px;">
+              <canvas id="gd-canvas" width="660" height="290" style="width:100%;height:auto;display:block;"></canvas>
+            </div>
+
+            <div class="control-bar" style="justify-content:space-between;">
+              <div class="control-bar">
+                <button type="button" class="control-btn" id="gd-step-btn">Step Once</button>
+                <button type="button" class="control-btn violet" id="gd-auto-btn">Auto Descend</button>
+                <button type="button" class="control-btn amber" id="gd-reset-btn">Reset</button>
+              </div>
+              <span class="mono" style="font-size:12.5px;color:#22d3ee;" id="gd-readout">Start: w = 0.20</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;" class="reveal-up reveal-d2">
+            <div class="formula-box small">
+              $$\text{New Weight} = \text{Old Weight} - \eta \times \text{Gradient}$$
+            </div>
+
+            <div class="glass-card compact" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="slider-row" style="grid-template-columns:124px 1fr 48px;">
+                <label for="gd-lr-slider">Learning Rate η</label>
+                <input type="range" id="gd-lr-slider" class="dl-slider" min="0.03" max="1.05" step="0.01" value="0.22" />
+                <span class="val" id="gd-lr-val">0.22</span>
+              </div>
+              <div class="control-bar">
+                <button type="button" class="control-btn" style="font-size:12px;padding:5px 11px;" data-gd-preset="0.04">Too Small (0.04)</button>
+                <button type="button" class="control-btn" style="font-size:12px;padding:5px 11px;" data-gd-preset="0.22">Just Right (0.22)</button>
+                <button type="button" class="control-btn amber" style="font-size:12px;padding:5px 11px;" data-gd-preset="0.98">Too Large (0.98)</button>
+              </div>
+            </div>
+
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot"></span><span><strong>Gradient:</strong> The slope telling us which way is uphill.</span></li>
+              <li><span class="bullet-dot violet"></span><span><strong>Subtract it:</strong> Move downhill to reduce loss!</span></li>
+              <li><span class="bullet-dot amber"></span><span><strong>Too small:</strong> painfully slow progress.</span></li>
+              <li><span class="bullet-dot rose"></span><span><strong>Too large:</strong> overshoots the bottom!</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 17: BACKPROPAGATION
+         ================================================================ -->
+    <section id="slide-17" class="chapter" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns</span>
+          <h2 class="slide-title"><span class="gradient-warm">Backpropagation</span> — Assigning Blame</h2>
+          <p class="slide-lead">Uses the <strong>chain rule</strong> backward through the network to measure how much each weight caused the loss.</p>
+        </div>
+
+        <div class="svg-stage reveal-up" style="margin-bottom:20px;">
+          <svg id="bp-svg" viewBox="0 0 900 192" role="img" aria-label="Forward pass vs backward gradient propagation">
+            <g class="bp-fwd-edge edge-flow-forward" stroke="#22d3ee" stroke-width="2.5">
+              <line x1="130" y1="60" x2="360" y2="50"/><line x1="130" y1="125" x2="360" y2="125"/>
+              <line x1="360" y1="50" x2="600" y2="85"/><line x1="360" y1="125" x2="600" y2="85"/>
+              <line x1="600" y1="85" x2="770" y2="85"/>
+            </g>
+            <g class="bp-bwd-edge edge-flow-backward" stroke="#fb7185" stroke-width="2.8">
+              <line x1="770" y1="100" x2="600" y2="100"/>
+              <line x1="600" y1="100" x2="360" y2="66"/>
+              <line x1="600" y1="100" x2="360" y2="140"/>
+              <line x1="360" y1="66" x2="130" y2="76"/>
+              <line x1="360" y1="140" x2="130" y2="140"/>
+            </g>
+            <circle cx="130" cy="68" r="18" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+            <circle cx="130" cy="132" r="18" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+            <circle cx="360" cy="58" r="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <circle cx="360" cy="132" r="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <circle cx="600" cy="92" r="22" fill="#2e1065" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect x="760" y="64" width="110" height="54" rx="14" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2.5"/>
+            <text x="815" y="96" text-anchor="middle" fill="#fecdd3" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">LOSS</text>
+            <text x="450" y="24" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">Forward Propagation: Predictions Flow →</text>
+            <text x="450" y="178" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">← Backpropagation: Gradients Flow Backward (Chain Rule)</text>
+          </svg>
+
+          <div class="control-bar" style="justify-content:center;">
+            <button type="button" class="control-btn" data-bp-mode="fwd">Forward Only →</button>
+            <button type="button" class="control-btn amber" data-bp-mode="back">← Backprop Only</button>
+            <button type="button" class="control-btn violet active" data-bp-mode="both">Show Full Loop</button>
+          </div>
+        </div>
+
+        <p id="bp-status-note" class="mono reveal-up" style="text-align:center;font-size:14px;color:#cbd5e1;margin-bottom:22px;">
+          Full Loop: Forward predicts → Loss checks error → Backprop finds gradients → Optimizer updates weights.
+        </p>
+
+        <div class="grid-3">
+          <div class="glass-card compact reveal-up reveal-d1" style="border-top:3px solid #22d3ee;">
+            <h3 class="text-cyan">1. Forward Prop</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Makes a prediction by moving inputs forward through the layers.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2" style="border-top:3px solid #fb7185;">
+            <h3 class="text-rose">2. Backpropagation</h3>
+            <p style="font-size:14.5px;margin-top:6px;"><strong>Computes gradients</strong> backward. It does <em>not</em> update weights itself!</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3" style="border-top:3px solid #34d399;">
+            <h3 class="text-emerald">3. Optimizer</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Uses those gradients (e.g., Gradient Descent / Adam) to <strong>update parameters</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 18: EPOCHS, BATCHES & ITERATIONS
+         ================================================================ -->
+    <section id="slide-18" class="chapter alt-band" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns</span>
+          <h2 class="slide-title"><span class="gradient-text">Epochs, Batches</span> &amp; Iterations</h2>
+          <p class="slide-lead">We rarely feed the entire dataset at once — we slice it into bite-sized batches.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:22px;">
+          <div class="glass-card compact reveal-up reveal-d1" style="border-left:4px solid #22d3ee;">
+            <h3 class="text-cyan">Epoch</h3>
+            <p style="font-size:15px;margin-top:6px;"><strong>One complete pass</strong> through the entire training dataset.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2" style="border-left:4px solid #a78bfa;">
+            <h3 class="text-violet">Batch</h3>
+            <p style="font-size:15px;margin-top:6px;">A smaller <strong>subset of samples</strong> processed together in memory.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3" style="border-left:4px solid #34d399;">
+            <h3 class="text-emerald">Iteration</h3>
+            <p style="font-size:15px;margin-top:6px;"><strong>One parameter update</strong> step using a single batch.</p>
+          </div>
+        </div>
+
+        <div class="glass-card accent-cyan reveal-up" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div>
+              <span class="mono" style="font-size:12.5px;color:#94a3b8;">EXAMPLE DATASET</span>
+              <h3 style="font-size:22px;margin-top:2px;">1,000 Samples ÷ Batch Size 100 = <span class="text-cyan">10 Batches / Epoch</span></h3>
+            </div>
+            <div class="control-bar">
+              <button type="button" class="control-btn" id="epoch-play-btn">Run Training (5 Epochs)</button>
+              <button type="button" class="control-btn violet" id="epoch-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="batch-grid" id="batch-grid"></div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);">
+            <div>
+              <span class="stat-label">Current Epoch</span>
+              <div class="stat-value text-cyan" id="stat-epoch">1 / 5</div>
+            </div>
+            <div>
+              <span class="stat-label">Batch in Epoch</span>
+              <div class="stat-value text-violet" id="stat-batch">0 / 10</div>
+            </div>
+            <div>
+              <span class="stat-label">Total Iterations</span>
+              <div class="stat-value text-emerald" id="stat-iter">0 / 50</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="reveal-up" style="text-align:center;font-size:15.5px;color:#cbd5e1;margin-top:18px;">
+          Assuming 1 update per batch: <strong>10 iterations per epoch</strong> × <strong>5 epochs</strong> = <span class="text-emerald" style="font-weight:700;">50 total weight updates!</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 19: OVERFITTING & UNDERFITTING
+         ================================================================ -->
+    <section id="slide-19" class="chapter" data-nav-group="learning">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow emerald">Part C • How It Learns</span>
+          <h2 class="slide-title"><span class="gradient-warm">Overfitting</span> &amp; Underfitting</h2>
+          <p class="slide-lead">Why can a model score 99% during training yet fail miserably on new, unseen data?</p>
+        </div>
+
+        <div class="grid-2-wide-left" style="align-items:stretch;">
+          <div style="display:flex;flex-direction:column;gap:12px;" class="reveal-up">
+            <div class="control-bar">
+              <button type="button" class="control-btn" data-fit-mode="under">Underfitting</button>
+              <button type="button" class="control-btn violet" data-fit-mode="good">Good Fit</button>
+              <button type="button" class="control-btn amber active" data-fit-mode="over">Overfitting</button>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="fit-chart"></canvas>
+            </div>
+            <p id="fit-note" style="font-size:14.5px;color:#cbd5e1;"></p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+            <div class="glass-card compact reveal-up reveal-d1">
+              <h3 style="font-size:17.5px;">3 Data Splits You Always Need</h3>
+              <div class="badge-row" style="margin-top:10px;">
+                <span class="chip">Training (Learn)</span>
+                <span class="chip violet">Validation (Tune)</span>
+                <span class="chip emerald">Test (Final Exam)</span>
+              </div>
+            </div>
+
+            <div class="glass-card compact reveal-up reveal-d2">
+              <ul class="clean-list compact">
+                <li><span class="bullet-dot amber"></span><span><strong>Underfitting:</strong> Too simple to learn the pattern.</span></li>
+                <li><span class="bullet-dot emerald"></span><span><strong>Good Fit:</strong> Captures patterns and <strong>generalizes</strong> well.</span></li>
+                <li><span class="bullet-dot rose"></span><span><strong>Overfitting:</strong> Memorizes noise in training data.</span></li>
+              </ul>
+            </div>
+
+            <div class="glass-card compact accent-violet reveal-up reveal-d3">
+              <h3 style="font-size:16.5px;margin-bottom:10px;">How to Reduce Overfitting</h3>
+              <div class="badge-row">
+                <span class="chip">More diverse data</span>
+                <span class="chip violet">Data augmentation</span>
+                <span class="chip emerald">Regularization</span>
+                <span class="chip amber">Dropout</span>
+                <span class="chip rose">Early stopping</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART D BANNER -->
+    <div id="part-d" class="part-banner" data-nav-group="architectures">
+      <div class="part-line"></div>
+      <div class="part-banner-title">Part 04 • Architectures &amp; Real-World Impact</div>
+      <div class="part-banner-sub">CNNs, Transformers, real applications &amp; honest limitations</div>
+    </div>
+
+    <!-- ================================================================
+         CHAPTER 20: MAJOR ARCHITECTURES
+         ================================================================ -->
+    <section id="slide-20" class="chapter" data-nav-group="architectures">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow amber">Part D • Architectures</span>
+          <h2 class="slide-title">Major <span class="gradient-text">Deep Learning</span> Architectures</h2>
+          <p class="slide-lead">Different data shapes call for specialized neural network blueprints.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="glass-card reveal-up reveal-d1" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="chip">Tabular / General</span>
+            <svg viewBox="0 0 180 96" style="width:100%;height:96px;background:#040814;border-radius:10px;">
+              <g stroke="#22d3ee" stroke-width="1.2" opacity="0.55">
+                <line x1="35" y1="24" x2="90" y2="20"/><line x1="35" y1="24" x2="90" y2="48"/><line x1="35" y1="24" x2="90" y2="76"/>
+                <line x1="35" y1="72" x2="90" y2="20"/><line x1="35" y1="72" x2="90" y2="48"/><line x1="35" y1="72" x2="90" y2="76"/>
+                <line x1="90" y1="20" x2="145" y2="48"/><line x1="90" y1="48" x2="145" y2="48"/><line x1="90" y1="76" x2="145" y2="48"/>
+              </g>
+              <circle cx="35" cy="24" r="7" fill="#22d3ee"/><circle cx="35" cy="72" r="7" fill="#22d3ee"/>
+              <circle cx="90" cy="20" r="7" fill="#38bdf8"/><circle cx="90" cy="48" r="7" fill="#38bdf8"/><circle cx="90" cy="76" r="7" fill="#38bdf8"/>
+              <circle cx="145" cy="48" r="8" fill="#34d399"/>
+            </svg>
+            <h3>ANN / Feedforward</h3>
+            <p style="font-size:14px;">General-purpose networks for structured/tabular data and many classic prediction tasks.</p>
+          </div>
+
+          <div class="glass-card reveal-up reveal-d2" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="chip violet">Images &amp; Video</span>
+            <svg viewBox="0 0 180 96" style="width:100%;height:96px;background:#040814;border-radius:10px;">
+              <rect x="20" y="18" width="38" height="58" rx="4" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="1.8"/>
+              <rect x="70" y="24" width="30" height="46" rx="4" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="1.8"/>
+              <rect x="112" y="32" width="22" height="32" rx="4" fill="rgba(34,211,238,0.28)" stroke="#22d3ee" stroke-width="1.8"/>
+              <rect x="148" y="22" width="12" height="50" rx="6" fill="#34d399"/>
+              <path d="M58 47 L70 47 M100 47 L112 47 M134 47 L148 47" stroke="#94a3b8" stroke-width="1.5"/>
+            </svg>
+            <h3>CNN</h3>
+            <p style="font-size:14px;">Convolutional Neural Networks — built for computer vision and spatial patterns in images.</p>
+          </div>
+
+          <div class="glass-card reveal-up reveal-d3" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="chip amber">Sequences</span>
+            <svg viewBox="0 0 180 96" style="width:100%;height:96px;background:#040814;border-radius:10px;">
+              <rect x="20" y="34" width="32" height="32" rx="8" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.8"/>
+              <rect x="74" y="34" width="32" height="32" rx="8" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.8"/>
+              <rect x="128" y="34" width="32" height="32" rx="8" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.8"/>
+              <path d="M52 50 L74 50 M106 50 L128 50" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M36 34 C36 14 54 14 54 34" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+              <path d="M90 34 C90 14 108 14 108 34" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+            </svg>
+            <h3>RNN / LSTM</h3>
+            <p style="font-size:14px;">Historically vital for text &amp; time series — struggles with very long sequences compared to attention.</p>
+          </div>
+
+          <div class="glass-card accent-cyan reveal-up reveal-d4" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="chip emerald">Modern AI Core</span>
+            <svg viewBox="0 0 180 96" style="width:100%;height:96px;background:#040814;border-radius:10px;">
+              <path d="M30 68 Q90 8 150 68" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+              <path d="M30 68 Q65 28 100 68" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <path d="M70 68 Q110 24 150 68" fill="none" stroke="#34d399" stroke-width="2"/>
+              <circle cx="30" cy="68" r="8" fill="#22d3ee"/><circle cx="70" cy="68" r="8" fill="#38bdf8"/>
+              <circle cx="110" cy="68" r="8" fill="#a78bfa"/><circle cx="150" cy="68" r="8" fill="#34d399"/>
+            </svg>
+            <h3>Transformers</h3>
+            <p style="font-size:14px;">Use <strong>attention</strong> to connect tokens in parallel. Power modern LLMs and growing vision models.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 21: CNN PIPELINE
+         ================================================================ -->
+    <section id="slide-21" class="chapter alt-band" data-nav-group="architectures">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow amber">Part D • Architectures</span>
+          <h2 class="slide-title"><span class="gradient-text">CNN</span> — How Machines See Images</h2>
+          <p class="slide-lead">A CNN slides small pattern-detecting filters across numeric pixel grids to recognize objects.</p>
+        </div>
+
+        <div class="flow-strip nowrap reveal-up" style="gap:14px;align-items:center;margin-bottom:22px;">
+          <div class="glass-card compact" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <span class="chip">1. Pixel Grid</span>
+            <div style="position:relative;">
+              <div class="pixel-grid" id="cnn-pixel-grid"></div>
+              <div class="cnn-kernel-overlay" aria-hidden="true"></div>
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">Brightness 0–255</p>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="glass-card compact" style="text-align:center;min-width:146px;">
+            <span class="chip violet">2. Filter / Kernel</span>
+            <div style="display:grid;grid-template-columns:repeat(3,30px);gap:3px;justify-content:center;margin:14px auto;">
+              <span class="pixel-cell" style="background:rgba(34,211,238,0.3);">+1</span>
+              <span class="pixel-cell" style="background:rgba(148,163,184,0.18);">0</span>
+              <span class="pixel-cell" style="background:rgba(251,113,133,0.3);">-1</span>
+              <span class="pixel-cell" style="background:rgba(34,211,238,0.3);">+1</span>
+              <span class="pixel-cell" style="background:rgba(148,163,184,0.18);">0</span>
+              <span class="pixel-cell" style="background:rgba(251,113,133,0.3);">-1</span>
+              <span class="pixel-cell" style="background:rgba(34,211,238,0.3);">+1</span>
+              <span class="pixel-cell" style="background:rgba(148,163,184,0.18);">0</span>
+              <span class="pixel-cell" style="background:rgba(251,113,133,0.3);">-1</span>
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">Detects vertical edge</p>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="glass-card compact" style="text-align:center;min-width:148px;">
+            <span class="chip">3. Feature Maps</span>
+            <div style="margin:14px auto;display:flex;justify-content:center;gap:6px;">
+              <div style="width:42px;height:80px;border-radius:6px;background:linear-gradient(135deg,#22d3ee,#1e1b4b);border:1px solid #22d3ee;"></div>
+              <div style="width:42px;height:80px;border-radius:6px;background:linear-gradient(135deg,#a78bfa,#0f172a);border:1px solid #a78bfa;margin-top:8px;"></div>
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">Where patterns appear</p>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="glass-card compact" style="text-align:center;min-width:130px;">
+            <span class="chip amber">4. Pooling</span>
+            <div style="width:64px;height:64px;margin:18px auto;border-radius:8px;background:rgba(251,191,36,0.18);border:2px solid #fbbf24;display:grid;place-items:center;font-family:JetBrains Mono,monospace;font-size:11px;color:#fbbf24;">
+              2×2<br/>MAX
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">Shrinks dimensions</p>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="glass-card accent-emerald compact" style="text-align:center;min-width:166px;">
+            <span class="chip emerald">5. Classify</span>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+              <div style="display:flex;justify-content:space-between;"><span>Cat</span><strong class="text-emerald">91%</strong></div>
+              <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:99px;"><div style="width:91%;height:100%;background:#34d399;border-radius:99px;"></div></div>
+              <div style="display:flex;justify-content:space-between;"><span>Dog</span><strong class="text-muted">9%</strong></div>
+              <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:99px;"><div style="width:9%;height:100%;background:#64748b;border-radius:99px;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card compact reveal-up reveal-d1"><strong class="text-cyan">Images = Numbers</strong><p style="font-size:14.5px;margin-top:4px;">Every pixel is an intensity value (3 channels for RGB color).</p></div>
+          <div class="glass-card compact reveal-up reveal-d2"><strong class="text-violet">Scanning Filters</strong><p style="font-size:14.5px;margin-top:4px;">Same small filter scans everywhere — finds a cat ear in any corner!</p></div>
+          <div class="glass-card compact reveal-up reveal-d3"><strong class="text-amber">Pooling + Classify</strong><p style="font-size:14.5px;margin-top:4px;">Compresses spatial detail so final layers classify cleanly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 22: TRANSFORMERS & ATTENTION
+         ================================================================ -->
+    <section id="slide-22" class="chapter" data-nav-group="architectures">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow amber">Part D • Architectures • Interactive Lab</span>
+          <h2 class="slide-title"><span class="gradient-text">Transformers</span> &amp; Generative AI</h2>
+          <p class="slide-lead"><strong>Attention</strong> lets a model focus on whichever other words matter most to understand context.</p>
+        </div>
+
+        <div class="glass-card accent-cyan reveal-up" style="margin-bottom:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <span class="mono" style="font-size:12px;color:#22d3ee;">INTERACTIVE SELF-ATTENTION DEMO</span>
+            <span style="font-size:13px;color:#94a3b8;">Click any word below to inspect its attention weights</span>
+          </div>
+
+          <svg id="attn-arcs-svg" viewBox="0 0 1040 112" style="width:100%;height:auto;display:block;"></svg>
+          <div id="attn-tokens" class="token-grid"></div>
+          <p id="attn-desc" style="font-size:14.5px;margin-top:16px;text-align:center;color:#cbd5e1;"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card compact reveal-up reveal-d1">
+            <h3 style="font-size:18px;margin-bottom:10px;">From Words to Generated Text</h3>
+            <div class="flow-strip" style="justify-content:flex-start;">
+              <div class="flow-node" style="min-width:82px;padding:7px 12px;font-size:13px;">Text</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node violet" style="min-width:82px;padding:7px 12px;font-size:13px;">Tokens</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node" style="min-width:92px;padding:7px 12px;font-size:13px;">Attention</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node emerald" style="min-width:104px;padding:7px 12px;font-size:13px;">Next Token</div>
+            </div>
+          </div>
+
+          <div class="glass-card compact reveal-up reveal-d2">
+            <h3 style="font-size:18px;margin-bottom:10px;">Popular Examples</h3>
+            <div class="badge-row">
+              <span class="chip">ChatGPT</span>
+              <span class="chip violet">Summarization</span>
+              <span class="chip emerald">Code Generation</span>
+              <span class="chip amber">Translation</span>
+            </div>
+            <p class="note-text-sm" style="margin-top:10px;">Note: Not all Generative AI uses Transformers — many image &amp; video generators use <strong>diffusion models</strong>!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 23: REAL-WORLD APPLICATIONS
+         ================================================================ -->
+    <section id="slide-23" class="chapter alt-band" data-nav-group="architectures">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow amber">Part D • Applications</span>
+          <h2 class="slide-title">Real-World <span class="gradient-text">Applications</span></h2>
+          <p class="slide-lead">Deep learning is already reshaping every branch of engineering and science.</p>
+        </div>
+
+        <div class="grid-3x2">
+          <article class="glass-card compact reveal-up reveal-d1">
+            <div class="card-media short">
+              <img src="assets/images/app-vision.svg" alt="Autonomous vehicle computer vision bounding boxes" />
+            </div>
+            <h3 class="text-cyan" style="font-size:18.5px;">Computer Vision</h3>
+            <p style="font-size:14px;margin-top:4px;">Face recognition, object detection &amp; satellite analysis.</p>
+          </article>
+
+          <article class="glass-card compact reveal-up reveal-d2">
+            <div class="card-media short">
+              <img src="assets/images/app-nlp.svg" alt="Natural language processing semantic network" />
+            </div>
+            <h3 class="text-violet" style="font-size:18.5px;">Natural Language (NLP)</h3>
+            <p style="font-size:14px;margin-top:4px;">Chatbots, translation &amp; document summarization.</p>
+          </article>
+
+          <article class="glass-card compact reveal-up reveal-d3">
+            <div class="card-media short">
+              <img src="assets/images/app-speech.jpg" alt="Glowing 3D audio waveform transforming into neural particles" />
+            </div>
+            <h3 class="text-cyan" style="font-size:18.5px;">Speech AI</h3>
+            <p style="font-size:14px;margin-top:4px;">Speech-to-text, live captions &amp; voice assistants.</p>
+          </article>
+
+          <article class="glass-card compact reveal-up reveal-d1">
+            <div class="card-media short">
+              <img src="assets/images/app-robotics.svg" alt="Modern robotic arm and AI sensors" />
+            </div>
+            <h3 class="text-emerald" style="font-size:18.5px;">Autonomous Systems</h3>
+            <p style="font-size:14px;margin-top:4px;">Self-driving cars, drones &amp; intelligent robotics.</p>
+          </article>
+
+          <article class="glass-card compact reveal-up reveal-d2">
+            <div class="card-media short">
+              <img src="assets/images/app-healthcare.jpg" alt="Holographic medical brain MRI scan AI interface" />
+            </div>
+            <h3 class="text-rose" style="font-size:18.5px;">Healthcare</h3>
+            <p style="font-size:14px;margin-top:4px;">Medical scan analysis &amp; disease prediction support.</p>
+          </article>
+
+          <article class="glass-card compact reveal-up reveal-d3">
+            <div class="card-media short">
+              <img src="assets/images/app-genai.svg" alt="Generative AI crystal prism splitting light into digital art" />
+            </div>
+            <h3 class="text-amber" style="font-size:18.5px;">Generative AI</h3>
+            <p style="font-size:14px;margin-top:4px;">Generating text, images, audio, music &amp; code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 24: LIMITATIONS & CHALLENGES
+         ================================================================ -->
+    <section id="slide-24" class="chapter" data-nav-group="architectures">
+      <div class="container">
+        <div class="slide-header reveal-up">
+          <span class="eyebrow amber">Part D • Reality Check</span>
+          <h2 class="slide-title">Powerful — But <span class="gradient-warm">Not Magic</span></h2>
+          <p class="slide-lead">Great engineers understand both what a technology can do and where it falls short.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="glass-card compact reveal-up reveal-d1">
+            <h3 class="text-cyan">Data Hungry</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Many applications require massive labeled datasets to perform reliably.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2">
+            <h3 class="text-violet">Expensive Compute</h3>
+            <p style="font-size:14.5px;margin-top:6px;">GPUs, cloud clusters, and electricity costs add up fast at scale.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3">
+            <h3 class="text-amber">Slow Training</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Large foundation models can take weeks or months to train.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d1">
+            <h3 class="text-rose">Data Bias</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Models can learn and amplify biases hiding inside training data.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d2">
+            <h3 class="text-violet">Black-Box Nature</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Hard to explain <em>why</em> a model made a specific decision.</p>
+          </div>
+          <div class="glass-card compact reveal-up reveal-d3">
+            <h3 class="text-amber">Confident Mistakes</h3>
+            <p style="font-size:14.5px;margin-top:6px;">Can hallucinate facts or fail unexpectedly on unusual inputs.</p>
+          </div>
+        </div>
+
+        <div class="glass-card accent-rose compact reveal-up" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div>
+            <h3 class="text-rose" style="font-size:18.5px;">Privacy, Safety &amp; Ethics</h3>
+            <p style="font-size:14.5px;margin-top:4px;">Deepfakes, personal data misuse, copyright, and accountability require thoughtful human oversight and regulation.</p>
+          </div>
+          <span class="chip rose">Build Responsibly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART E BANNER -->
+    <div id="part-e" class="part-banner" data-nav-group="start">
+      <div class="part-line"></div>
+      <div class="part-banner-title">Part 05 • Getting Started</div>
+      <div class="part-banner-sub">Your realistic beginner roadmap &amp; curated free resources</div>
+    </div>
+
+    <!-- ================================================================
+         CHAPTER 25: 5-STAGE ROADMAP
+         ================================================================ -->
+    <section id="slide-25" class="chapter" data-nav-group="start">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow">Part E • Getting Started</span>
+          <h2 class="slide-title">Your 5-Stage <span class="gradient-text">Beginner Roadmap</span></h2>
+          <p class="slide-lead">Learn theory and hands-on code <strong>together</strong> — you don’t need to finish every math textbook first!</p>
+        </div>
+
+        <div class="grid-5-steps" style="margin-bottom:22px;">
+          <div class="glass-card compact stage-card reveal-up reveal-d1" style="border-top:3px solid #22d3ee;">
+            <span class="stage-num">STAGE 01</span>
+            <h3>Programming</h3>
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot"></span><span>Python basics</span></li>
+              <li><span class="bullet-dot"></span><span>Functions &amp; OOP</span></li>
+              <li><span class="bullet-dot"></span><span>NumPy arrays</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card compact stage-card reveal-up reveal-d2" style="border-top:3px solid #38bdf8;">
+            <span class="stage-num text-blue">STAGE 02</span>
+            <h3>Core Math</h3>
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot"></span><span>Vectors &amp; matrices</span></li>
+              <li><span class="bullet-dot"></span><span>Derivatives / gradients</span></li>
+              <li><span class="bullet-dot"></span><span>Probability &amp; stats</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card compact stage-card reveal-up reveal-d3" style="border-top:3px solid #a78bfa;">
+            <span class="stage-num text-violet">STAGE 03</span>
+            <h3>ML Basics</h3>
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot violet"></span><span>Regression</span></li>
+              <li><span class="bullet-dot violet"></span><span>Classification</span></li>
+              <li><span class="bullet-dot violet"></span><span>Train/Test &amp; metrics</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card compact stage-card reveal-up reveal-d4" style="border-top:3px solid #34d399;">
+            <span class="stage-num text-emerald">STAGE 04</span>
+            <h3>Deep Learning</h3>
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot emerald"></span><span>Neural networks</span></li>
+              <li><span class="bullet-dot emerald"></span><span>Backpropagation</span></li>
+              <li><span class="bullet-dot emerald"></span><span>PyTorch, CNNs, Transformers</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card compact stage-card accent-cyan reveal-up reveal-d5" style="border-top:3px solid #fbbf24;">
+            <span class="stage-num text-amber">STAGE 05</span>
+            <h3>Build Projects</h3>
+            <ul class="clean-list compact">
+              <li><span class="bullet-dot amber"></span><span>MNIST digits</span></li>
+              <li><span class="bullet-dot amber"></span><span>Cat vs Dog CNN</span></li>
+              <li><span class="bullet-dot amber"></span><span>Sentiment analysis</span></li>
+              <li><span class="bullet-dot amber"></span><span>Pretrained chatbot</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card compact reveal-up" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <span class="mono" style="font-size:13px;color:#94a3b8;">STARTER TOOLKIT</span>
+          <div class="badge-row">
+            <span class="chip">Python</span>
+            <span class="chip">NumPy</span>
+            <span class="chip emerald">Google Colab (Free GPU!)</span>
+            <span class="chip violet">PyTorch</span>
+            <span class="chip amber">TensorFlow</span>
+            <span class="chip">Jupyter Notebook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 26: RESOURCES
+         ================================================================ -->
+    <section id="slide-26" class="chapter alt-band" data-nav-group="start">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow">Part E • Getting Started</span>
+          <h2 class="slide-title">Curated <span class="gradient-text">Resources</span> to Explore</h2>
+          <p class="slide-lead">Hand-picked, mostly free learning resources trusted by engineers worldwide.</p>
+        </div>
+
+        <div class="grid-3x2">
+          <a class="glass-card compact resource-card reveal-up reveal-d1" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener">
+            <div>
+              <span class="chip" style="margin-bottom:10px;">Visual Intuition</span>
+              <h3>3Blue1Brown</h3>
+              <p style="font-size:14.5px;margin-top:6px;">Neural Networks video series — the clearest visual animations on YouTube.</p>
+            </div>
+            <span class="res-link">Open Series ↗</span>
+          </a>
+
+          <a class="glass-card compact resource-card reveal-up reveal-d2" href="https://www.deeplearning.ai/courses/" target="_blank" rel="noopener">
+            <div>
+              <span class="chip violet" style="margin-bottom:10px;">Structured Course</span>
+              <h3>Andrew Ng (DeepLearning.AI)</h3>
+              <p style="font-size:14.5px;margin-top:6px;">Machine Learning &amp; Deep Learning Specializations for rock-solid fundamentals.</p>
+            </div>
+            <span class="res-link">Explore Courses ↗</span>
+          </a>
+
+          <a class="glass-card compact resource-card reveal-up reveal-d3" href="https://d2l.ai/" target="_blank" rel="noopener">
+            <div>
+              <span class="chip emerald" style="margin-bottom:10px;">Free Interactive Book</span>
+              <h3>Dive into Deep Learning</h3>
+              <p style="font-size:14.5px;margin-top:6px;">Code-first textbook combining math, diagrams, and runnable PyTorch notebooks.</p>
+            </div>
+            <span class="res-link">d2l.ai ↗</span>
+          </a>
+
+          <a class="glass-card compact resource-card reveal-up reveal-d1" href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">
+            <div>
+              <span class="chip amber" style="margin-bottom:10px;">Official Docs</span>
+              <h3>PyTorch Tutorials</h3>
+              <p style="font-size:14.5px;margin-top:6px;">The #1 framework in AI research — start with "Learn the Basics".</p>
+            </div>
+            <span class="res-link">pytorch.org ↗</span>
+          </a>
+
+          <a class="glass-card compact resource-card reveal-up reveal-d2" href="https://www.tensorflow.org/tutorials" target="_blank" rel="noopener">
+            <div>
+              <span class="chip" style="margin-bottom:10px;">Official Docs</span>
+              <h3>TensorFlow Tutorials</h3>
+              <p style="font-size:14.5px;margin-top:6px;">Hands-on Keras &amp; TensorFlow guides ready to run directly in Google Colab.</p>
+            </div>
+            <span class="res-link">tensorflow.org ↗</span>
+          </a>
+
+          <a class="glass-card compact resource-card reveal-up reveal-d3" href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">
+            <div>
+              <span class="chip violet" style="margin-bottom:10px;">Modern LLMs</span>
+              <h3>Hugging Face Course</h3>
+              <p style="font-size:14.5px;margin-top:6px;">Learn Transformers, pretrained models, fine-tuning, and real NLP pipelines.</p>
+            </div>
+            <span class="res-link">huggingface.co ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 27: FINAL TAKEAWAYS
+         ================================================================ -->
+    <section id="slide-27" class="chapter" data-nav-group="start">
+      <div class="container">
+        <div class="slide-header centered reveal-up">
+          <span class="eyebrow emerald">Summary</span>
+          <h2 class="slide-title">Final <span class="gradient-text">Takeaways</span></h2>
+        </div>
+
+        <div class="grid-2" style="gap:18px;margin-bottom:28px;">
+          <div class="glass-card compact reveal-up reveal-d1"><strong class="text-blue">1. AI</strong> is the broader field of intelligent machines.</div>
+          <div class="glass-card compact reveal-up reveal-d2"><strong class="text-violet">2. Machine Learning</strong> learns patterns directly from data.</div>
+          <div class="glass-card compact reveal-up reveal-d1"><strong class="text-cyan">3. Deep Learning</strong> uses multilayer neural networks.</div>
+          <div class="glass-card compact reveal-up reveal-d2"><strong class="text-amber">4. Learning</strong> means adjusting weights &amp; biases.</div>
+          <div class="glass-card compact reveal-up reveal-d1"><strong class="text-rose">5. Training Loop:</strong> Prediction → Loss → Gradients → Update.</div>
+          <div class="glass-card compact reveal-up reveal-d2"><strong class="text-emerald">6. Real Impact:</strong> Powers vision, speech, healthcare &amp; GenAI.</div>
+        </div>
+
+        <div class="glass-card accent-cyan glow-breath reveal-up" style="padding:36px 40px;text-align:center;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px, 2.8vw, 30px);font-weight:600;color:#f1f5f9;line-height:1.4;">
+            “You don’t need to know everything to get started.<br />
+            <span class="gradient-text">Start with one concept, build one project, and keep experimenting.</span>”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 28: Q&A
+         ================================================================ -->
+    <section id="slide-28" class="chapter qa-section section-divider-band" data-nav-group="start">
+      <div class="container">
+        <div class="hero-badge reveal-up">Thank You For Exploring!</div>
+
+        <h1 class="hero-title reveal-up reveal-d1" style="font-size:clamp(54px, 8vw, 96px);">
+          <span class="gradient-text">QUESTIONS?</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-up reveal-d2">
+          Let’s explore the world of Deep Learning together.
+        </p>
+
+        <div class="presenter-box reveal-up reveal-d3">
+          <div>
+            <span class="presenter-label">Speaker</span>
+            <span class="presenter-value">Your Name</span>
+          </div>
+          <div class="presenter-divider"></div>
+          <div>
+            <span class="presenter-label">Club</span>
+            <span class="presenter-value text-cyan">COPS (CLUB OF PROGRAMMERS)</span>
+          </div>
+          <div class="presenter-divider"></div>
+          <div>
+            <span class="presenter-label">Next Step</span>
+            <span class="presenter-value">Build Your First MNIST Model</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong class="text-cyan">COPS (CLUB OF PROGRAMMERS)</strong> — Introduction to Deep Learning</span>
+      <a href="#slide-1">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+  <!-- Interactive Scroll Engine -->
+  <script src="js/main.js"></script>
+</body>
+</html>

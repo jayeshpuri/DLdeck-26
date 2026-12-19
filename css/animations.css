@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Scroll-Telling Animations — Purposeful, Smooth, Motion-Safe
+   ========================================================================== */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes scrollWheel {
+  0%   { opacity: 0; transform: translate(-50%, 0); }
+  30%  { opacity: 1; }
+  85%  { opacity: 0; transform: translate(-50%, 14px); }
+  100% { opacity: 0; transform: translate(-50%, 14px); }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.45));
+    opacity: 0.92;
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.95));
+    opacity: 1;
+  }
+}
+
+@keyframes pulseViolet {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.45)); }
+  50% { filter: drop-shadow(0 0 14px rgba(167, 139, 250, 0.95)); }
+}
+
+@keyframes dashFlowForward {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dashFlowBackward {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 36; }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ringExpand {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scanKernel {
+  0%   { transform: translate(0px, 0px); }
+  20%  { transform: translate(90px, 0px); }
+  25%  { transform: translate(90px, 30px); }
+  45%  { transform: translate(0px, 30px); }
+  50%  { transform: translate(0px, 60px); }
+  70%  { transform: translate(90px, 60px); }
+  75%  { transform: translate(90px, 90px); }
+  95%  { transform: translate(0px, 90px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes glowBreath {
+  0%, 100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.24); }
+  50% { box-shadow: 0 0 36px rgba(139, 92, 246, 0.44); }
+}
+
+/* Hero Stagger Entrance */
+.anim-enter {
+  animation: heroEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-enter-d1 {
+  animation: heroEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.anim-enter-d2 {
+  animation: heroEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.anim-enter-d3 {
+  animation: heroEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+/* Scroll-Triggered Reveal System (IntersectionObserver adds .is-visible) */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+.reveal-d5 { transition-delay: 0.4s; }
+
+/* AI/ML/DL Nested Rings triggered when section scrolls into view */
+.ring-ai, .ring-ml, .ring-dl {
+  opacity: 0;
+}
+
+.chapter.in-view .ring-ai {
+  transform-origin: 280px 212px;
+  animation: ringExpand 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.chapter.in-view .ring-ml {
+  transform-origin: 280px 252px;
+  animation: ringExpand 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.chapter.in-view .ring-dl {
+  transform-origin: 280px 292px;
+  animation: ringExpand 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+/* Floating Visuals & Flowing Edges */
+.anim-float {
+  animation: floatSlow 5.4s ease-in-out infinite;
+}
+
+.node-pulse {
+  animation: pulseNode 2.6s ease-in-out infinite;
+}
+
+.node-pulse-violet {
+  animation: pulseViolet 2.8s ease-in-out infinite;
+}
+
+.edge-flow-forward {
+  stroke-dasharray: 7 11;
+  animation: dashFlowForward 1.25s linear infinite;
+}
+
+.edge-flow-backward {
+  stroke-dasharray: 7 11;
+  animation: dashFlowBackward 1.15s linear infinite;
+}
+
+.orbit-ring {
+  transform-origin: center;
+  animation: spinSlow 24s linear infinite;
+}
+
+/* CNN Scanning Kernel Box */
+.cnn-kernel-overlay {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 88px;
+  height: 88px;
+  border: 2.5px solid #22d3ee;
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.16);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.65);
+  pointer-events: none;
+  animation: scanKernel 5.8s ease-in-out infinite;
+}
+
+.glow-breath {
+  animation: glowBreath 3.6s ease-in-out infinite;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ring-ai, .ring-ml, .ring-dl {
+    opacity: 1 !important;
+  }
+}
