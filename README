@@ -29,7 +29,7 @@ deck.js            Reveal setup, slide menu, 14 demos, custom SVG charts
 assets/fonts/      Bricolage Grotesque, Instrument Sans, Instrument Serif, JetBrains Mono
 assets/logos/      COPS and SNTC logos
 vendor/            local reveal.js and KaTeX
-README.txt         this file
+README             this file
 
 Editing pointers
 - Cover: top of index.html; logos use assets/logos/cops.png and assets/logos/sntc.png
@@ -40,4 +40,3 @@ Editing pointers
 
 Skills used
 frontend-design, html-slides, humanizer, i-have-adhd.
-Reference deck for HTML PPT structure: reccon/presentation/team2259_ppt.
